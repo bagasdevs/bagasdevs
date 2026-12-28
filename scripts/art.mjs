@@ -12,11 +12,12 @@ const SCENES = 'https://raw.githubusercontent.com/bagasdevs/bagas/HEAD/src/asset
 // The Rider-Waite tarot, drawn by Pamela Colman Smith, is in the public domain.
 const TAROT = 'https://upload.wikimedia.org/wikipedia/commons'
 
+// `gamma` below 1.5 brings out a dark scan.
 const CARDS = [
   { file: 'custom-providers', scan: 'd/de/RWS_Tarot_01_Magician.jpg', name: 'Custom Providers', kind: 'OpenCode plugin' },
   { file: 'eth-analyzer', scan: '3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg', name: 'ETH Analyzer', kind: 'LSTM vs Prophet' },
-  { file: 'eduloan', scan: 'a/a6/Pents06.jpg', name: 'EduLoan', kind: 'Smart contract' },
-  { file: 'nozastore', scan: 'f/fd/Pents01.jpg', name: 'NozaStore', kind: 'Game top-up' }
+  { file: 'eduloan', scan: 'e/e0/RWS_Tarot_11_Justice.jpg', gamma: 0.8, name: 'EduLoan', kind: 'Smart contract' },
+  { file: 'nozastore', scan: 'f/f5/RWS_Tarot_08_Strength.jpg', name: 'NozaStore', kind: 'Game top-up' }
 ]
 
 const WIDTH = 846 // of a README on a profile page, in CSS pixels
@@ -106,7 +107,7 @@ async function banner() {
     bursts: [{ at: 0.4, strength: 9 }, { at: 5, strength: 5 }, { at: 11, strength: 5 }, { at: 17, strength: 5 }]
   })
 
-  const name = glitchName({ x: 24, y: 157, size: 157, length: 541, loop, starts: [0.4, 11] })
+  const name = glitchName({ x: 24, y: 219, size: 98, length: 338, loop, starts: [0.4, 11] })
   return svg(
     WIDTH, height, DISPLAY_THIN + scene.css + card.css + name.css,
     `<defs>${photo(scan, cw * 2, ch * 2, '')}</defs><rect width="${WIDTH}" height="${height}" fill="${GROUND}"/>` +
@@ -115,7 +116,7 @@ async function banner() {
 }
 
 // The scan down to its title, then a dark plate with a paper edge for the project's name.
-async function card({ scan, name, kind }, index) {
+async function card({ scan, name, kind, gamma = 1.5 }, index) {
   const [w, full] = [92, 160] // the scan, in dots like everything here
   const [art, plate] = [140, 32] // rows kept of the scan, and rows below them
   const edge = 3
@@ -127,7 +128,7 @@ async function card({ scan, name, kind }, index) {
   const rgba = new Uint8Array(w * height * 4)
   rgba.set(pixels(file, w, full).subarray(0, w * art * 4))
   for (let i = w * art; i < w * height; i++) rgba.set(paper, i * 4)
-  const dots = quantize(rgba, w, height, { gamma: 1.5 })
+  const dots = quantize(rgba, w, height, { gamma })
 
   const corner = [5, 3, 2, 1, 1]
   const wide = w + 2 * margin

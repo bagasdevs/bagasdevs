@@ -2,7 +2,7 @@
   <img src="./assets/banner.svg" width="100%" alt="I'm Bagas, written over a white stone arch in a red field, next to The Fool, card zero of the tarot, all drawn in blue and coral dots" />
 </p>
 
-<h3 align="center">Forward Deployed Engineer from Magelang, Central Java</h3>
+<h3 align="center">Forward Deployed Engineer from Indonesia</h3>
 <p align="center">
   <sub><i>I join your team and build what solves the problem</i></sub>
 </p>
@@ -39,8 +39,8 @@
 <p align="center">
   <a href="https://github.com/bagasdevs/opencode-custom-providers"><img src="./assets/card-custom-providers.svg" width="204" alt="The Magician: OpenCode Custom Providers, a plugin that adds your own AI model providers to OpenCode" /></a>
   <a href="https://github.com/bagasdevs/eth-analyzer"><img src="./assets/card-eth-analyzer.svg" width="204" alt="Wheel of Fortune: ETH Analyzer, Ethereum price forecasts that compare LSTM with Prophet" /></a>
-  <a href="https://github.com/bagasdevs/mantle-eduloan-bagas-pamungkas"><img src="./assets/card-eduloan.svg" width="204" alt="Six of Pentacles: EduLoan, a smart contract for education loans on Mantle" /></a>
-  <a href="https://nozastore.vercel.app/"><img src="./assets/card-nozastore.svg" width="204" alt="Ace of Pentacles: NozaStore, a web shop for game top-ups" /></a>
+  <a href="https://github.com/bagasdevs/mantle-eduloan-bagas-pamungkas"><img src="./assets/card-eduloan.svg" width="204" alt="Justice: EduLoan, a smart contract for education loans on Mantle" /></a>
+  <a href="https://nozastore.vercel.app/"><img src="./assets/card-nozastore.svg" width="204" alt="Strength: NozaStore, a web shop for game top-ups" /></a>
 </p>
 
 <br/>
