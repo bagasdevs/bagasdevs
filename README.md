@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./assets/banner.svg" width="100%" alt="I'm Bagas, written over a white stone arch in a red field, next to The Fool, card zero of the tarot, all drawn in blue and coral dots" />
+  <img src="./assets/banner.svg" width="100%" alt="A white stone arch in a red field, next to the Knight of Wands, a tarot card, all drawn in blue and coral dots" />
 </p>
 
-<h3 align="center">Forward Deployed Engineer from Indonesia</h3>
+<h3 align="center">I'm Bagas, a Forward Deployed Engineer from Indonesia</h3>
 <p align="center">
   <sub><i>I join your team and build what solves the problem</i></sub>
 </p>
@@ -51,5 +51,5 @@
 </p>
 
 <p align="center">
-  <img width="100%" src="./assets/calendar.svg" alt="Contributions in the last year. The Fool and his dog walk along the weeks." />
+  <img width="100%" src="./assets/calendar.svg" alt="Contributions in the last year. The Fool walks along the weeks." />
 </p>

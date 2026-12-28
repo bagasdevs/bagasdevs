@@ -23,9 +23,7 @@ const font = (family, file) => {
   const data = readFileSync(new URL(`fonts/${file}.woff2`, import.meta.url), 'base64')
   return `@font-face{font-family:${family};src:url(data:font/woff2;base64,${data}) format('woff2')}`
 }
-const DISPLAY_CLASS = `.display{font-family:Display,'Arial Narrow',sans-serif}`
-export const DISPLAY = font('Display', 'antonio-300') + DISPLAY_CLASS
-export const DISPLAY_THIN = font('Display', 'antonio-200') + DISPLAY_CLASS // for very large text
+export const DISPLAY = `${font('Display', 'antonio-300')}.display{font-family:Display,'Arial Narrow',sans-serif}`
 export const BODY = `${font('Body', 'instrument-sans-400')}.body{font-family:Body,system-ui,sans-serif}`
 
 export const svg = (width, height, css, content) =>
@@ -116,35 +114,73 @@ export function torn(cells, width, tears) {
 }
 
 // A picture that tears now and then, like DitherImage.vue in the portfolio: a burst starts with many
-// tears and loses some with every step. With `photo`, the id of the same picture in its original
-// colours, it shatters: larger slices, some of them in those colours.
-export function tearing({ name, cells, width, inks, dot, x = 0, y = 0, loop, bursts, random, photo }) {
+// tears and loses some with every step.
+export function tearing({ name, cells, width, inks, dot, loop, bursts, random }) {
   const height = cells.length / width
-  const step = photo ? 0.15 : 0.07 // large slices stay longer, at most 3 flashes a second (WCAG 2.3.1)
+  const step = 0.07
   const frames = [cells]
   const stops = [[0, showFrame(0, height, dot)]]
-  let slices = ''
   for (const { at, strength } of bursts) {
     for (let left = strength - 1; left > 0; left--) {
-      const tears = photo
-        ? makeTears(height, left * 2, random, { thickness: 0.12, reach: width * 0.18 })
-        : makeTears(height, left, random)
-      const n = frames.length
-      stops.push([at + (strength - 1 - left) * step, showFrame(n, height, dot)])
-      frames.push(torn(cells, width, photo ? tears.map(tear => ({ ...tear, accent: false })) : tears))
-      if (!photo) continue
-      for (const tear of tears.filter(tear => tear.accent)) {
-        const top = tear.y * dot
-        const size = `width="${width * dot}" height="${tear.height * dot}"`
-        slices += `<svg y="${frameTop(n, height, dot) + top}" ${size} viewBox="0 ${top} ${width * dot} ${tear.height * dot}">` +
-          `<use href="#${photo}" x="${tear.shift * dot}"/></svg>`
-      }
+      stops.push([at + (strength - 1 - left) * step, showFrame(frames.length, height, dot)])
+      frames.push(torn(cells, width, makeTears(height, left, random)))
     }
     stops.push([at + (strength - 1) * step, showFrame(0, height, dot)])
   }
   return {
     css: jumps(name, loop, stops),
+    markup: `<svg width="${width * dot}" height="${height * dot}">` +
+      `<g class="${name}">${stack(frames, width, inks, dot)}</g></svg>`
+  }
+}
+
+// A card with two looks: its dots, and #photo, the same card in its own colours. It tears into larger
+// slices, some with the other look. A burst with `hold` ends on the card in its own colours, whole,
+// and after that many seconds another burst brings the dots back. Rows from `tearable` on never move.
+export function shattering({ name, cells, width, x = 0, y = 0, loop, bursts, random, tearable }) {
+  const dot = 2
+  const step = 0.15 // large slices stay longer, at most 3 flashes a second (WCAG 2.3.1)
+  const height = cells.length / width
+  const frames = [cells]
+  const stops = [[0, showFrame(0, height, dot)]]
+  let photos = ''
+
+  const addFrame = (inColour, tears) => {
+    const rows = Array(height).fill({ shift: 0, inColour })
+    for (const tear of tears) {
+      rows.fill({ shift: tear.shift, inColour: tear.accent !== inColour }, tear.y, tear.y + tear.height)
+    }
+    const frame = torn(cells, width, tears.map(tear => ({ ...tear, accent: false })))
+    for (let from = 0, to = 0; from < height; from = to) {
+      const slice = rows[from]
+      while (rows[to] === slice) to++
+      if (!slice.inColour) continue
+      frame.fill(0, from * width, to * width)
+      const [w, h] = [width * dot, (to - from) * dot]
+      photos += `<svg y="${frameTop(frames.length, height, dot) + from * dot}" width="${w}" height="${h}" ` +
+        `viewBox="0 ${from * dot} ${w} ${h}"><use href="#photo" x="${slice.shift * dot}"/></svg>`
+    }
+    return showFrame(frames.push(frame) - 1, height, dot)
+  }
+
+  for (const { at, strength, hold } of bursts) {
+    let time = at
+    const breakInto = inColour => {
+      for (let left = strength - 1; left > 0; left--, time += step) {
+        const tears = makeTears(tearable ?? height, left * 2, random, { thickness: 0.12, reach: width * 0.18 })
+        stops.push([time, addFrame(inColour, tears)])
+      }
+      stops.push([time, inColour ? addFrame(true, []) : showFrame(0, height, dot)])
+    }
+    if (hold) {
+      breakInto(true)
+      time += hold
+    }
+    breakInto(false)
+  }
+  return {
+    css: jumps(name, loop, stops),
     markup: `<svg x="${x}" y="${y}" width="${width * dot}" height="${height * dot}">` +
-      `<g class="${name}">${stack(frames, width, inks, dot)}${slices}</g></svg>`
+      `<g class="${name}">${stack(frames, width, CUTOUT, dot)}${photos}</g></svg>`
   }
 }

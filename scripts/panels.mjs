@@ -100,7 +100,7 @@ export function languagesPanel(user) {
   )
 }
 
-// The Fool and his dog, two poses each. k ground, b mid, i light, c accent.
+// The Fool of the tarot, in two poses. k ground, b mid, i light, c accent.
 const FOOL = [[
   '......................',
   '...........cc.........',
@@ -152,40 +152,11 @@ const FOOL = [[
   '..........cccc........',
   '..........cc.ccc......'
 ]]
-const DOG = [[
-  '..........i.i...',
-  'i.........iiii..',
-  '.i.......iiikiii',
-  '.i.......iiiiii.',
-  '..iiiiiiiiiii...',
-  '..iiiiiiiiiic...',
-  '..iiiiiiiiii....',
-  '..iii....iii....',
-  '.ii.i....i.ii...',
-  'ii...i..i...ii..'
-], [
-  '................',
-  '.i........i.i...',
-  'i.........iiii..',
-  'i........iiikiii',
-  '.i.......iiiiii.',
-  '..iiiiiiiiiii...',
-  '..iiiiiiiiiic...',
-  '..iiiiiiiiii....',
-  '...iii..iii.....',
-  '...i.ii.i.ii....'
-]]
 const PENS = { '.': 0, b: 1, i: 2, c: 3, k: INK }
 
-// Both in one frame, with room on the sides for torn slices.
-const TEAM = { width: 66, height: 24, dog: 12, fool: 31, toe: 50 }
-
-function team(fool, dog) {
-  return draw(TEAM.width, TEAM.height, (x, y) => {
-    const pen = fool[y][x - TEAM.fool] ?? dog[y - TEAM.height + dog.length]?.[x - TEAM.dog]
-    return PENS[pen ?? '.']
-  })
-}
+// In a frame with room on the sides for torn slices; `toe` is the column of his front foot.
+const WALKER = { width: 44, height: 24, side: 11, toe: 30 }
+const WALK = FOOL.map(pose => draw(WALKER.width, WALKER.height, (x, y) => PENS[pose[y][x - WALKER.side] ?? '.']))
 
 // Every day is a tile of four by four dots, brighter with more contributions. The Fool walks along
 // the year, the week under his foot lights up, and at the edge, today, it all breaks apart.
@@ -213,9 +184,8 @@ export function calendarPanel(user) {
   const jump = arrival + 0.8 // the Fool looks over the edge first
   const breaking = 6
   const step = 0.15
-  const walk = [0, 0, 1, 1].map((pose, i) => team(FOOL[pose], DOG[i % 2]))
-  const to = right - TEAM.toe * 2
-  const from = -TEAM.width * 2 - (to % 2) // a whole number of steps, two pixels each
+  const to = right - WALKER.toe * 2
+  const from = -WALKER.width * 2 - (to % 2) // a whole number of steps, two pixels each
   const speed = (to - from) / arrival
 
   // Broken frames start with an empty one, which shows the whole calendar behind it.
@@ -226,7 +196,7 @@ export function calendarPanel(user) {
   ]
   const calendar = tiles(false)
   const brokenDays = breakUp(calendar.map(cell => cell || INK), cols, { thickness: 0.12, reach: 26 })
-  const brokenTeam = breakUp(walk[0], TEAM.width, { thickness: 0.2, reach: 11 })
+  const brokenFool = breakUp(WALK[0], WALKER.width, { thickness: 0.2, reach: WALKER.side })
   const breakStops = (height, size) => [
     [0, showFrame(0, height, size)],
     ...Array.from({ length: breaking }, (_, n) => [jump + n * step, showFrame(n + 1, height, size)]),
@@ -239,16 +209,16 @@ export function calendarPanel(user) {
     [week / speed + 0.12, 'transform:none']
   ]) +
     jumps('days', loop, breakStops(rows, dot)) +
-    jumps('fall', loop, breakStops(TEAM.height, 2)) +
-    jumps('step', 0.56, walk.map((_, n) => [n * 0.14, showFrame(n, TEAM.height, 2)])) +
+    jumps('fall', loop, breakStops(WALKER.height, 2)) +
+    jumps('step', 0.56, WALK.map((_, n) => [n * 0.28, showFrame(n, WALKER.height, 2)])) +
     `.walk{animation:walk ${loop}s infinite}@keyframes walk{` +
     `0%{transform:translateX(${from}px);animation-timing-function:steps(${(to - from) / 2})}` +
     `${(arrival / loop) * 100}%{transform:translateX(${to}px);animation-timing-function:step-end}` +
     `${(jump / loop) * 100}%,to{transform:translateX(${w * 2}px)}}`
 
   const size = `width="${cols * dot}" height="${rows * dot}"`
-  const teamSize = `width="${TEAM.width * 2}" height="${TEAM.height * 2}"`
-  const ground = top - TEAM.height * 2
+  const walkerSize = `width="${WALKER.width * 2}" height="${WALKER.height * 2}"`
+  const ground = top - WALKER.height * 2
   const swatches = [0, 1, 5, 12, 24].map((count, i) =>
     image(draw(4, 4, (x, y) => dayAt(x, y, count)), 4, CUTOUT, dot, `x="${right - 111 + i * week}" y="204"`)).join('')
 
@@ -257,14 +227,14 @@ export function calendarPanel(user) {
     `<defs>${stack([calendar, tiles(true)], cols, CUTOUT, dot, 'id="tiles"')}</defs>` +
     panel(w, h) + label(left, 40, 20, `${totalContributions} CONTRIBUTIONS IN THE LAST YEAR`) +
     weeks.map((_, i) => {
-      const reached = (left + i * week - TEAM.toe * 2 - from) / speed
+      const reached = (left + i * week - WALKER.toe * 2 - from) / speed
       return `<svg x="${left + i * week}" y="${top}" width="12" height="${rows * dot}" ` +
         `viewBox="${i * week} 0 12 ${rows * dot}"><use href="#tiles" class="week" style="animation-delay:${reached.toFixed(2)}s"/></svg>`
     }).join('') +
     `<svg x="${left}" y="${top}" ${size}><g class="days">${stack(brokenDays, cols, CUTOUT, dot)}</g></svg>` +
-    `<svg x="6" y="${ground}" width="${w * 2 - 12}" height="${TEAM.height * 2}" viewBox="6 0 ${w * 2 - 12} ${TEAM.height * 2}">` +
-    `<g class="walk"><svg ${teamSize}><g class="step">${stack(walk, TEAM.width, CUTOUT, 2)}</g></svg></g>` +
-    `<svg x="${to}" ${teamSize}><g class="fall">${stack(brokenTeam, TEAM.width, CUTOUT, 2)}</g></svg></svg>` +
+    `<svg x="6" y="${ground}" width="${w * 2 - 12}" height="${WALKER.height * 2}" viewBox="6 0 ${w * 2 - 12} ${WALKER.height * 2}">` +
+    `<g class="walk"><svg ${walkerSize}><g class="step">${stack(WALK, WALKER.width, CUTOUT, 2)}</g></svg></g>` +
+    `<svg x="${to}" ${walkerSize}><g class="fall">${stack(brokenFool, WALKER.width, CUTOUT, 2)}</g></svg></svg>` +
     small(right - 118, 215, 'Less', 'text-anchor="end"') + swatches + small(right, 215, 'More', 'text-anchor="end"')
   )
 }
