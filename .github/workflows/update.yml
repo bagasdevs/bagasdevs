@@ -1,0 +1,30 @@
+name: Update profile numbers
+
+on:
+  schedule:
+    - cron: '0 17 * * *' # midnight in Jakarta
+  workflow_dispatch:
+  push:
+    paths: ['scripts/**', '.github/workflows/update.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the panels if they changed
+        run: |
+          git diff --quiet assets && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update profile numbers' assets
+          git push

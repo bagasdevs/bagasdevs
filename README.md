@@ -1,17 +1,55 @@
-🌱 Hey, I'm Bagas<br>
-💫 I’m currently learning Blockchain Web3<br>
+<p align="center">
+  <img src="./assets/banner.svg" width="100%" alt="I'm Bagas, written over a white stone arch in a red field, next to The Fool, card zero of the tarot, all drawn in blue and coral dots" />
+</p>
 
+<h3 align="center">Forward Deployed Engineer from Magelang, Central Java</h3>
+<p align="center">
+  <sub><i>I join your team and build what solves the problem</i></sub>
+</p>
 
-## 🌐 Socials:
-[![Bluesky](https://img.shields.io/badge/bluesky-0285FF?style=for-the-badge&logo=bluesky&logoColor=%23FFFFFF)](https://bsky.app/profile/bagasdev) [![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discord.gg/xbagas) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:developerbagas@gmail.com) 
+<p align="center">
+  <a href="https://bagasdevs.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-2447ff?style=flat-square&logo=safari&logoColor=eef1ff" alt="Portfolio" /></a>
+  <a href="mailto:developerbagas@gmail.com"><img src="https://img.shields.io/badge/Email-ff7d68?style=flat-square&logo=gmail&logoColor=070a1e" alt="Email" /></a>
+  <a href="https://instagram.com/bagasdevs"><img src="https://img.shields.io/badge/Instagram-cfd8ff?style=flat-square&logo=instagram&logoColor=070a1e" alt="Instagram" /></a>
+  <a href="https://bsky.app/profile/bagasdev.bsky.social"><img src="https://img.shields.io/badge/Bluesky-2447ff?style=flat-square&logo=bluesky&logoColor=eef1ff" alt="Bluesky" /></a>
+</p>
 
-# 💻 Tech Stack:
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Solidity](https://img.shields.io/badge/Solidity-%23363636.svg?style=for-the-badge&logo=solidity&logoColor=white) ![Rust](https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![Alibaba Cloud](https://img.shields.io/badge/AlibabaCloud-%23FF6701.svg?style=for-the-badge&logo=alibabacloud&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Heroku](https://img.shields.io/badge/heroku-%23430098.svg?style=for-the-badge&logo=heroku&logoColor=white) ![Electron.js](https://img.shields.io/badge/Electron-191970?style=for-the-badge&logo=Electron&logoColor=white) ![EJS](https://img.shields.io/badge/ejs-%23B4CA65.svg?style=for-the-badge&logo=ejs&logoColor=black) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![Filament](https://img.shields.io/badge/Filament-FFAA00?style=for-the-badge&logoColor=%23000000) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![Code-Igniter](https://img.shields.io/badge/CodeIgniter-%23EF4223.svg?style=for-the-badge&logo=codeIgniter&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white) ![Livewire](https://img.shields.io/badge/livewire-%234e56a6.svg?style=for-the-badge&logo=livewire&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![PNPM](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge&logo=pnpm&logoColor=f69220) ![RabbitMQ](https://img.shields.io/badge/rabbitmq-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![Remix](https://img.shields.io/badge/remix-%23000.svg?style=for-the-badge&logo=remix&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white) ![React Query](https://img.shields.io/badge/-React%20Query-FF4154?style=for-the-badge&logo=react%20query&logoColor=white) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![SolidJS](https://img.shields.io/badge/SolidJS-2c4f7c?style=for-the-badge&logo=solid&logoColor=c8c9cb) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![Web3.js](https://img.shields.io/badge/web3.js-F16822?style=for-the-badge&logo=web3.js&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![Yarn](https://img.shields.io/badge/yarn-%232C8EBB.svg?style=for-the-badge&logo=yarn&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=for-the-badge&logo=Keras&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white)
+<br/>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark)
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-0f1747?style=flat-square&logo=php&logoColor=cfd8ff" alt="PHP" />
+  <img src="https://img.shields.io/badge/Laravel-0f1747?style=flat-square&logo=laravel&logoColor=ff7d68" alt="Laravel" />
+  <img src="https://img.shields.io/badge/JavaScript-0f1747?style=flat-square&logo=javascript&logoColor=cfd8ff" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-0f1747?style=flat-square&logo=typescript&logoColor=ff7d68" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vue.js-0f1747?style=flat-square&logo=vuedotjs&logoColor=cfd8ff" alt="Vue.js" />
+  <img src="https://img.shields.io/badge/React-0f1747?style=flat-square&logo=react&logoColor=ff7d68" alt="React" />
+  <img src="https://img.shields.io/badge/Node.js-0f1747?style=flat-square&logo=nodedotjs&logoColor=cfd8ff" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0f1747?style=flat-square&logo=tailwindcss&logoColor=ff7d68" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Python-0f1747?style=flat-square&logo=python&logoColor=cfd8ff" alt="Python" />
+  <img src="https://img.shields.io/badge/Solidity-0f1747?style=flat-square&logo=solidity&logoColor=ff7d68" alt="Solidity" />
+  <img src="https://img.shields.io/badge/MySQL-0f1747?style=flat-square&logo=mysql&logoColor=cfd8ff" alt="MySQL" />
+</p>
 
----
-[![](https://visitcount.itsvg.in/api?id=bagasdevs&icon=0&color=0)](https://visitcount.itsvg.in)
+<br/>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<p align="center">
+  <img src="./assets/divider.svg" width="85%" alt="" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/bagasdevs/opencode-custom-providers"><img src="./assets/card-custom-providers.svg" width="204" alt="The Magician: OpenCode Custom Providers, a plugin that adds your own AI model providers to OpenCode" /></a>
+  <a href="https://github.com/bagasdevs/eth-analyzer"><img src="./assets/card-eth-analyzer.svg" width="204" alt="Wheel of Fortune: ETH Analyzer, Ethereum price forecasts that compare LSTM with Prophet" /></a>
+  <a href="https://github.com/bagasdevs/mantle-eduloan-bagas-pamungkas"><img src="./assets/card-eduloan.svg" width="204" alt="Six of Pentacles: EduLoan, a smart contract for education loans on Mantle" /></a>
+  <a href="https://nozastore.vercel.app/"><img src="./assets/card-nozastore.svg" width="204" alt="Ace of Pentacles: NozaStore, a web shop for game top-ups" /></a>
+</p>
+
+<br/>
+
+<p align="center">
+  <img width="414" src="./assets/stats.svg" alt="GitHub stats of bagasdevs" />
+  <img width="414" src="./assets/languages.svg" alt="Languages bagasdevs uses most" />
+</p>
+
+<p align="center">
+  <img width="100%" src="./assets/calendar.svg" alt="Contributions in the last year. The Fool and his dog walk along the weeks." />
+</p>
